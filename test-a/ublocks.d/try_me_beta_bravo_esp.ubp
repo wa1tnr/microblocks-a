@@ -1,0 +1,109 @@
+module main
+author unknown
+version 1 0 
+description ''
+
+  spec ' ' 'blink' 'blink'
+  spec ' ' 'no_blink' 'no_blink'
+  spec ' ' 'stored_unused' 'stored_unused'
+  spec ' ' 'three_blinks' 'three_blinks'
+  spec ' ' 'blink_esp' 'blink_esp'
+  spec ' ' 'no_esp_blink' 'no_esp_blink'
+  spec 'r' 'so_this_is_my_version_a' 'so_this_is_my_version_a'
+  spec ' ' 'three_esp_blinks' 'three_esp_blinks'
+
+to blink {
+  setUserLED true
+  waitMillis 14
+  setUserLED false
+  waitMillis 200
+}
+
+to blink_esp {
+  digitalWriteOp 13 true
+  waitMillis 44
+  digitalWriteOp 13 false
+  waitMillis 155
+}
+
+to no_blink {
+  setUserLED false
+  waitMillis 3233
+}
+
+to no_esp_blink {
+  digitalWriteOp 13 false
+  waitMillis 9244
+}
+
+to so_this_is_my_version_a {
+  return 'eye am esp32'
+}
+
+to stored_unused {
+  blink
+  no_blink
+  three_blinks
+}
+
+to three_blinks {
+  blink
+  blink
+  blink
+}
+
+to three_esp_blinks {
+  blink_esp
+  blink_esp
+  blink_esp
+}
+
+script 237 62 {
+whenStarted
+forever {
+  three_esp_blinks
+  no_esp_blink
+}
+}
+
+script 51 82 {
+to blink {}
+}
+
+script 398 87 {
+to blink_esp {}
+}
+
+script 271 264 {
+to no_esp_blink {}
+}
+
+script 50 272 {
+to no_blink {}
+}
+
+script 502 298 {
+forever {
+  three_blinks
+  no_blink
+}
+}
+
+script 50 451 {
+to three_blinks {}
+}
+
+script 321 459 {
+to three_esp_blinks {}
+}
+
+script 141 606 {
+to stored_unused {}
+}
+
+script 347 662 (so_this_is_my_version_a)
+
+script 50 754 {
+to so_this_is_my_version_a {}
+}
+
